@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подарить Pro — Мы растём</title>
+<meta name="description" content="Купите подарочный код Pro для приложения «Мы растём» — без регистрации. Код придёт на почту.">
+<link rel="canonical" href="https://babitracker.ru/gift.html">
+<style>
+  :root {
+    --ink: #17130D;
+    --paper: #FFF8E7;
+    --muted: rgba(58,46,21,.65);
+    --gold: #E8C56E;
+    --accent: #E05C8A;
+    --card: #fff;
+    --line: rgba(23,19,13,.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(232,197,110,.35), transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, rgba(224,92,138,.18), transparent 50%),
+      var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 28px 18px 48px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+  .logo { font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--accent); }
+  a.back { color: var(--muted); font-size: 14px; text-decoration: none; }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; }
+  .lead { margin: 0 0 22px; color: var(--muted); line-height: 1.45; font-size: 15px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 30px rgba(23,19,13,.06);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 16px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    font-size: 16px;
+    background: #fff;
+  }
+  .row { display: grid; gap: 10px; }
+  button, .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; padding: 13px 16px; border: 0; border-radius: 12px;
+    font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:disabled { opacity: .55; cursor: default; }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-top: 8px; }
+  .plans { display: grid; gap: 10px; }
+  .plan {
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    padding: 14px; border-radius: 14px; border: 1px solid var(--line);
+    background: #fffdf8; cursor: pointer; text-align: left; width: 100%;
+  }
+  .plan.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(224,92,138,.2); }
+  .plan strong { display: block; font-size: 16px; }
+  .plan small { color: var(--muted); }
+  .price { font-weight: 800; font-size: 18px; white-space: nowrap; }
+  .msg { margin-top: 12px; font-size: 14px; line-height: 1.4; }
+  .msg.err { color: #b42318; }
+  .msg.ok { color: #067647; }
+  .code-box {
+    margin: 14px 0;
+    padding: 18px;
+    border-radius: 14px;
+    background: #17130D;
+    color: var(--paper);
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 2px;
+    font-weight: 800;
+  }
+  .hidden { display: none !important; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .steps { display: flex; gap: 8px; margin: 0 0 18px; }
+  .step {
+    flex: 1; text-align: center; font-size: 12px; color: var(--muted);
+    padding: 8px 4px; border-radius: 10px; background: rgba(23,19,13,.04);
+  }
+  .step.on { color: var(--accent); background: rgba(224,92,138,.12); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/">Мы <span>растём</span></a>
+      <a class="back" href="/">На сайт</a>
+    </header>
+
+    <h1>Подарить Pro</h1>
+    <p class="lead">
+      Без регистрации и входа. Укажите почту, выберите тариф, оплатите —
+      промокод появится на этой странице и придёт на email.
+    </p>
+
+    <div class="steps" id="steps">
+      <div class="step on" data-step="email">1. Почта</div>
+      <div class="step" data-step="plan">2. Тариф</div>
+      <div class="step" data-step="result">3. Код</div>
+    </div>
+
+    <section id="emailCard" class="card">
+      <h2>Куда прислать промокод</h2>
+      <form id="emailForm" class="row">
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="you@mail.ru">
+        </div>
+        <button class="btn-primary" type="submit" id="emailNext">Далее</button>
+        <p class="hint">На эту почту придёт письмо с кодом и инструкцией, как активировать Pro.</p>
+        <div class="msg" id="emailMsg"></div>
+      </form>
+    </section>
+
+    <section id="buyCard" class="card hidden">
+      <h2>Выберите тариф</h2>
+      <p class="hint">Код уйдёт на <strong id="userEmail"></strong></p>
+      <div class="plans" id="plans"></div>
+      <button class="btn-primary" type="button" id="payBtn" disabled style="margin-top:14px">Оплатить подарок</button>
+      <button class="btn-ghost" type="button" id="backEmailBtn">Изменить email</button>
+      <div class="msg" id="buyMsg"></div>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <h2>Ваш подарочный код</h2>
+      <div class="code-box" id="giftCode">—</div>
+      <p class="hint" id="giftMeta"></p>
+      <button class="btn-primary" type="button" id="copyBtn">Скопировать код</button>
+      <p class="msg ok" id="resultMsg">Код также отправлен на указанную почту.</p>
+      <a class="btn btn-ghost" href="/gift.html">Купить ещё один</a>
+    </section>
+  </div>
+
+<script>
+(function () {
+  const API = "https://api.babitracker.ru";
+  const EMAIL_KEY = "babitracker_gift_email";
+  const PAY_KEY = "babitracker_gift_payment_id";
+
+  const emailCard = document.getElementById("emailCard");
+  const buyCard = document.getElementById("buyCard");
+  const resultCard = document.getElementById("resultCard");
+  const emailForm = document.getElementById("emailForm");
+  const emailMsg = document.getElementById("emailMsg");
+  const buyMsg = document.getElementById("buyMsg");
+  const plansEl = document.getElementById("plans");
+  const payBtn = document.getElementById("payBtn");
+  const userEmailEl = document.getElementById("userEmail");
+  let selectedPlan = null;
+  let plans = [];
+
+  function getEmail() { return (sessionStorage.getItem(EMAIL_KEY) || "").trim().toLowerCase(); }
+  function setEmail(v) { sessionStorage.setItem(EMAIL_KEY, String(v || "").trim().toLowerCase()); }
+  function show(el) { el.classList.remove("hidden"); }
+  function hide(el) { el.classList.add("hidden"); }
+
+  function setStep(name) {
+    document.querySelectorAll("#steps .step").forEach(function (el) {
+      el.classList.toggle("on", el.getAttribute("data-step") === name);
+    });
+  }
+
+  async function api(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+    const res = await fetch(API + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body || undefined,
+    });
+    let body = null;
+    try { body = await res.json(); } catch (_) {}
+    if (!res.ok) {
+      throw new Error((body && body.error) || ("Ошибка " + res.status));
+    }
+    return body;
+  }
+
+  function renderPlans() {
+    plansEl.innerHTML = "";
+    plans.forEach(function (p) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "plan" + (selectedPlan && selectedPlan.id === p.id ? " active" : "");
+      btn.innerHTML =
+        "<div><strong>" + p.label + "</strong><small>" + (p.description || "") + "</small></div>" +
+        "<div class='price'>" + p.price + " ₽</div>";
+      btn.onclick = function () {
+        selectedPlan = p;
+        renderPlans();
+        payBtn.disabled = false;
+        payBtn.textContent = "Оплатить подарок — " + p.price + " ₽";
+      };
+      plansEl.appendChild(btn);
+    });
+  }
+
+  async function loadPlans() {
+    const data = await api("/payments/plans");
+    plans = data.plans || [];
+    if (plans.length) {
+      selectedPlan = plans[0];
+      payBtn.disabled = false;
+      payBtn.textContent = "Оплатить подарок — " + selectedPlan.price + " ₽";
+    }
+    renderPlans();
+  }
+
+  function showEmailStep() {
+    setStep("email");
+    show(emailCard);
+    hide(buyCard);
+    hide(resultCard);
+    const saved = getEmail();
+    if (saved) document.getElementById("email").value = saved;
+  }
+
+  function showPlanStep() {
+    setStep("plan");
+    hide(emailCard);
+    show(buyCard);
+    hide(resultCard);
+    userEmailEl.textContent = getEmail() || "—";
+  }
+
+  emailForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    emailMsg.className = "msg";
+    emailMsg.textContent = "";
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    if (!email || email.indexOf("@") < 0) {
+      emailMsg.className = "msg err";
+      emailMsg.textContent = "Укажите корректный email";
+      return;
+    }
+    setEmail(email);
+
+    const pendingPay = sessionStorage.getItem(PAY_KEY);
+    const params = new URLSearchParams(location.search);
+    if (params.get("paid") === "1" && pendingPay) {
+      await waitForGift(pendingPay, email);
+      return;
+    }
+
+    showPlanStep();
+    try {
+      await loadPlans();
+    } catch (err) {
+      buyMsg.className = "msg err";
+      buyMsg.textContent = err.message || String(err);
+    }
+  });
+
+  document.getElementById("backEmailBtn").onclick = function () {
+    showEmailStep();
+  };
+
+  payBtn.onclick = async function () {
+    if (!selectedPlan) return;
+    const email = getEmail();
+    if (!email) {
+      showEmailStep();
+      return;
+    }
+    buyMsg.className = "msg";
+    buyMsg.textContent = "Создаём оплату…";
+    payBtn.disabled = true;
+    try {
+      const data = await api("/payments/create-gift", {
+        method: "POST",
+        body: JSON.stringify({
+          email: email,
+          planId: selectedPlan.id,
+          returnPath: "/gift.html",
+        }),
+      });
+      sessionStorage.setItem(PAY_KEY, data.paymentId);
+      buyMsg.textContent = "Переходим к ЮKassa…";
+      window.location.href = data.confirmationUrl;
+    } catch (err) {
+      buyMsg.className = "msg err";
+      buyMsg.textContent = err.message || String(err);
+      payBtn.disabled = false;
+    }
+  };
+
+  document.getElementById("copyBtn").onclick = async function () {
+    const code = document.getElementById("giftCode").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(code);
+      document.getElementById("resultMsg").textContent = "Код скопирован";
+    } catch (_) {
+      document.getElementById("resultMsg").textContent = "Скопируйте код вручную";
+    }
+  };
+
+  async function waitForGift(paymentId, email) {
+    setStep("result");
+    hide(emailCard);
+    hide(buyCard);
+    show(resultCard);
+    document.getElementById("giftCode").textContent = "…";
+    document.getElementById("giftMeta").textContent = "Проверяем оплату и готовим код…";
+    const started = Date.now();
+    while (Date.now() - started < 90000) {
+      try {
+        const data = await api("/gifts/sync-guest", {
+          method: "POST",
+          body: JSON.stringify({ paymentId: paymentId, email: email }),
+        });
+        if (data && data.gift && data.gift.code) {
+          document.getElementById("giftCode").textContent = data.gift.code;
+          document.getElementById("giftMeta").textContent =
+            (data.gift.planLabel || "Pro") +
+            ". Передайте код получателю — в профиле мамы → «Ввести код подарка».";
+          document.getElementById("resultMsg").textContent =
+            "Код также отправлен на " + email;
+          sessionStorage.removeItem(PAY_KEY);
+          return;
+        }
+      } catch (err) {
+        const msg = err.message || "";
+        if (!/ещё не подтверждена|402/i.test(msg)) {
+          document.getElementById("giftMeta").textContent = msg;
+        }
+      }
+      await new Promise(function (r) { setTimeout(r, 3000); });
+    }
+    document.getElementById("giftMeta").textContent =
+      "Код пока не появился. Обновите страницу через минуту или проверьте почту " + email + ".";
+  }
+
+  async function boot() {
+    const params = new URLSearchParams(location.search);
+    const paid = params.get("paid") === "1";
+    const paymentId = sessionStorage.getItem(PAY_KEY);
+    const email = getEmail();
+
+    if (paid && paymentId && email) {
+      await waitForGift(paymentId, email);
+      return;
+    }
+
+    if (paid && paymentId && !email) {
+      showEmailStep();
+      emailMsg.className = "msg err";
+      emailMsg.textContent =
+        "Укажите тот же email, на который оформляли оплату — покажем код.";
+      return;
+    }
+
+    if (email) {
+      showPlanStep();
+      try { await loadPlans(); } catch (e) {
+        buyMsg.className = "msg err";
+        buyMsg.textContent = e.message || String(e);
+      }
+    } else {
+      showEmailStep();
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
